@@ -8,7 +8,7 @@ def solve():
             ctr.update([line.strip()])
 
     start = 1
-    for tup in ctr.most_common()[-3:]:
+    for tup in ctr.items()[-3:]:
         start *= int(tup[0])
 
     return start
