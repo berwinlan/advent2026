@@ -9,8 +9,8 @@ def solve():
 
     total_squares = 0
 
-    num_rows = len(array) - 1
-    num_cols = len(array[0]) - 1
+    num_rows = len(array)
+    num_cols = len(array[0])
 
     xs = []
     ys = []
@@ -24,39 +24,39 @@ def solve():
             
             # continue if upper left is a hash
             if is_hash(array[upper_x][upper_y]):
-                for i in range(upper_left[0], num_cols):
+                for i in range(upper_x + 1, num_cols):
                     print("row i: ")
                     print(i)
-                    print(upper_left[1])
                     # get all hashes to the right of upper left
-                    # in the current row
-                    if (is_hash(array[i][upper_left[1]])):
+                    # in the current row (UR)
+                    if (is_hash(array[i][upper_y])):
                         xs.append(i)
-                
-                for i in range(upper_left[1], num_rows):
-                    print("col i: ")
-                    print(i)
-                    # get all hashes below upper left
-                    # in the current column
-                    if (is_hash(array[upper_left[0]][i])):
-                        ys.append(i)
 
                 print("xs:")
                 print(xs)
-                print("ys:")
-                print(ys)
 
                 for x in xs:
-                    for y in ys:
-                        print("lower right:")
-                        print(x, y)
-                        if is_hash(array[x][y]):
-                            total_squares += 1
-                        print("TOTAL midpoint:")
-                        print(total_squares)
-        
+                    side_length: int = x - upper_x
+                    print(f"side length: {side_length}")
+                    print(f"checking square: UL {(upper_x, upper_y)}, UR: {(x, upper_y)}, LL: {(upper_x, upper_y + side_length)}, LR: {(x, upper_y + side_length)}")
+                    print(array[x])
+                    try:
+                        # check bottom left
+                        print("Check LL")
+                        if is_hash(array[upper_x][upper_y + side_length]):
+                            print("LL was a hash!")
+                            print("Check LR")
+                            # check bottom right
+                            if is_hash(array[x][upper_y + side_length]):
+                                print("LR was a hash!")
+                                total_squares += 1
+                        else:
+                            print("not a hash")
+                    except:
+                        # ignore OOB
+                        continue
+
                 xs.clear()
-                ys.clear()
     
     print("TOTAL:")
     print(total_squares)
@@ -66,4 +66,4 @@ def is_hash(input: str) -> bool:
     return input == "#"
 
 if __name__ == "__main__":
-    print(solve())
+    solve()
